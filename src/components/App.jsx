@@ -11,6 +11,7 @@ import Header from "./Header/Header";
 import Main from "./Main/Main";
 import Footer from "./Footer/Footer";
 import Login from "./Login/Login.jsx";
+import Register from "./Register/Register.jsx";
 
 import { api } from "../utils/api.js";
 import { CurrentUserContext } from "../contexts/CurrentUserContext.js";
@@ -134,15 +135,11 @@ function App() {
       >
         <div className="page">
           <Header />
-          {/*<Main
-            onOpenPopup={handleOpenPopup}
-            onClosePopup={handleClosePopup}
-            popup={popup}
-            cards={cards}
-            onLikeCard={handleCardLike}
-            onDeleteCard={handleCardDelete}
-            loadingState={loadingState}
-          />*/}
+          <Routes>
+            <Route path="/signin" element={<Login />}></Route>
+            <Route path="/signup" element={<Register />}></Route>
+            <Route path="*" element={<Navigate to="/signin" replace />}></Route>
+          </Routes>
           <Footer />
         </div>
       </CurrentUserContext.Provider>
