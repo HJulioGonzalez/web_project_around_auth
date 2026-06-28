@@ -1,14 +1,17 @@
 .login {
   display: flex;
   flex-direction: column;
+  align-items: center;
 }
 .login__title {
   font-weight: 900;
   font-size: 24px;
+  margin-bottom: 50px;
 }
 .login__form {
   display: flex;
   flex-direction: column;
+  gap: 30px;
 }
 
 .login__form-input {
@@ -18,6 +21,18 @@
   box-shadow: none;
   font: inherit;
   color: inherit;
+  width: 358px;
+  height: 27px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.login__button {
+  height: 50px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 2px;
+  margin-top: 215px;
+  margin-bottom: 15px;
 }
 
 .login__signup {

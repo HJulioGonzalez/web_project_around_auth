@@ -1,3 +1,51 @@
+.register {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .register__title {
-  color: green;
+  font-weight: 900;
+  font-size: 24px;
+  margin-bottom: 50px;
+}
+
+.register__form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.register__form-input {
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+  width: 358px;
+  height: 27px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.register__button {
+  height: 50px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 2px;
+  margin-top: 215px;
+  margin-bottom: 15px;
+}
+
+.register__signup {
+  display: flex;
+}
+
+.register__signup-text {
+  margin: 0;
+}
+
+.register__signup-link {
+  text-decoration: none;
+  color: inherit;
 }
