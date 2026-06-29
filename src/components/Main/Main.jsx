@@ -15,7 +15,7 @@ export default function Main(props) {
     cards,
     onLikeCard,
     onDeleteCard,
-    loadingState,
+    loadingState, userData
   } = props;
   const [editPicIconState, setEditPicIcon] = useState(null);
   const newCardPopup = { title: "New Place", children: <NewCard /> };
@@ -34,7 +34,7 @@ export default function Main(props) {
   function handleEditIconClose() {
     setEditPicIcon(null);
   }
-
+  console.log(userData);
   return (
     <main className="content">
       <div className="author">

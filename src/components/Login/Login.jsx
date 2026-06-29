@@ -27,7 +27,6 @@ function Login({ handleLogin }) {
   };
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(data);
     handleLogin(data);
   };
   function testingButton() {

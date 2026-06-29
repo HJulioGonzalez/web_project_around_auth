@@ -4,7 +4,7 @@ import {
   Route,
   Navigate,
   useNavigate,
-  useLocation,
+  useLocation
 } from "react-router-dom";
 import "../../src/index.css";
 import Header from "./Header/Header";
@@ -15,14 +15,36 @@ import Register from "./Register/Register.jsx";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute.jsx";
 
 import { api } from "../utils/api.js";
+import {getUserInfo} from "../utils/api2.js";
 import { CurrentUserContext } from "../contexts/CurrentUserContext.js";
 import * as auth from "../utils/auth.js";
+import {setToken, getToken} from "../utils/token.js";
 function App() {
   const [currentUser, setCurrentUser] = useState("");
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
   const [loadingState, setLoadingState] = useState(null);
+  const [userData, setUserData] = useState({email: "" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+  const jwt = getToken();
+    
+  if (!jwt) {
+    return;
+  }
+
+  // Llama a la función, pasándole el JWT.
+  api
+    .getUserInfo(jwt)
+    .then(({ username, email }) => {
+      // si la respuesta es exitosa, inicia la sesión del usuario, guarda sus
+      // datos en el estado y lo dirige a /ducks.
+      setIsLoggedIn(true);
+      //setUserData({ username, email });
+      navigate("/");
+    })
+    .catch(console.error);
+}, []);
   const navigate = useNavigate();
   useEffect(() => {
     handleLoading(true);
@@ -133,7 +155,15 @@ function App() {
       .then(() => {
         navigate("/signin");
       })
-      .catch(console.error);
+      .catch((err)=>{
+        
+if (err.status === 400) {
+      console.log("Error "+err.status + ". One of the fields was filled in incorrectly.");
+    } else {
+      console.log(err.message || "Something went wrong");
+    }
+
+      });
   };
   const handleLogin = ({ userEmail, userPassword }) => {
     // si el nombre de usuario o la contraseña están vacíos, no se envía la solicitud.
@@ -143,11 +173,24 @@ function App() {
     auth
       .authorize(userEmail, userPassword)
       .then((data) => {
-        // Por ahora, solo registramos el dato de respuesta en la consola.
-        // Pronto actualizaremos esto.
-        console.log(data);
+        if (data.token) {
+          setUserData({email: userEmail, authToken: data.token}); 
+          setToken(data.token);
+          setIsLoggedIn(true);    
+          navigate("/");  
+        }
       })
-      .catch(console.error);
+      .catch((err)=>{
+        
+if (err.status === 400) {
+      console.log("Error "+err.status + ". One or more fields have not been provided");
+    } else if (err.status === 401) {
+      console.log("Error "+err.status + ". No user was found with the specified email address or wrong email or password.");
+    } else {
+      console.log(err.message || "Something went wrong");
+    }
+
+      });
   };
   return (
     <>
@@ -174,7 +217,7 @@ function App() {
               path="/"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <Main cards={cards} />
+                  <Main cards={cards} userData={userData}/>
                 </ProtectedRoute>
               }
             ></Route>

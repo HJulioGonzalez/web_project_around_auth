@@ -11,18 +11,22 @@ export const register = (email, password) => {
     body: JSON.stringify({ email, password }),
   })
     .then((res) => {
-      return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
+      if (!res.ok) {
+        return res.json().then((errData) => {
+          return Promise.reject({
+            status: res.status,
+            message: errData.message || "Request failed",
+          });
+        });
+      }
+      return res.json();
     })
     .then((data) => {
       console.log("Registry succesful", data);
-    })
-    .catch((err) => {
-      console.error(err);
     });
 };
 
 export const authorize = (email, password) => {
-  console.log("email: " + email + ", " + "Pass: " + password);
   return fetch(`${BASE_URL}/signin`, {
     method: "POST",
     headers: {
@@ -32,12 +36,20 @@ export const authorize = (email, password) => {
     body: JSON.stringify({ email, password }),
   })
     .then((res) => {
-      return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
+      
+if (!res.ok) {
+        return res.json().then((errData) => {
+          return Promise.reject({
+            status: res.status,
+            message: errData.message || "Request failed",
+          });
+        });
+      }
+      return res.json();
+
     })
     .then((data) => {
       console.log("User verified, Log in succesful", data);
+      return data;
     })
-    .catch((err) => {
-      console.error(err);
-    });
 };
