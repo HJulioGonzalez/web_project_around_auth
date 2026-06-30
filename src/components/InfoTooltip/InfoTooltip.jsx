@@ -23,7 +23,7 @@ function InfoTooltip(props) {
         <p className="InfoTooltip__message-content">
           !Correct! You are
           <br />
-          already registered
+          succesfully registered.
         </p>
       </div>
     </div>

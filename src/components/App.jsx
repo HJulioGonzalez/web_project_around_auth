@@ -14,8 +14,9 @@ import Login from "./Login/Login.jsx";
 import Register from "./Register/Register.jsx";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute.jsx";
 
+
 import { api } from "../utils/api.js";
-import {getUserInfo} from "../utils/api2.js";
+import * as api2 from "../utils/api2.js";
 import { CurrentUserContext } from "../contexts/CurrentUserContext.js";
 import * as auth from "../utils/auth.js";
 import {setToken, getToken} from "../utils/token.js";
@@ -33,14 +34,14 @@ function App() {
     return;
   }
 
-  // Llama a la función, pasándole el JWT.
-  api
+  // TODO: maneja JWT
+  api2
     .getUserInfo(jwt)
-    .then(({ username, email }) => {
+    .then(({data}) => {
       // si la respuesta es exitosa, inicia la sesión del usuario, guarda sus
-      // datos en el estado y lo dirige a /ducks.
+      // datos en el estado y lo dirige a /.
       setIsLoggedIn(true);
-      //setUserData({ username, email });
+      setUserData({ email: data.email });
       navigate("/");
     })
     .catch(console.error);
@@ -65,7 +66,6 @@ function App() {
       .then((data) => {
         setTimeout(() => {
           setCards(data);
-          console.log(data);
         }, 3000);
       })
       .catch((err) => {
@@ -217,7 +217,7 @@ if (err.status === 400) {
               path="/"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <Main cards={cards} userData={userData}/>
+                  <Main cards={cards} userData={userData} />
                 </ProtectedRoute>
               }
             ></Route>

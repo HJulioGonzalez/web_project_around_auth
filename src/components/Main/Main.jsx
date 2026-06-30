@@ -7,6 +7,7 @@ import Card from "../Card/Card";
 import InfoLoading from "../infoLoading/infoLoading";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
 
+
 export default function Main(props) {
   const {
     onClosePopup,
@@ -24,6 +25,7 @@ export default function Main(props) {
     title: "Change Profile Photo",
     children: <EditAvatar />,
   };
+
   const { currentUser } = React.useContext(CurrentUserContext);
   const { name, about, avatar } = currentUser;
 
@@ -34,7 +36,6 @@ export default function Main(props) {
   function handleEditIconClose() {
     setEditPicIcon(null);
   }
-  console.log(userData);
   return (
     <main className="content">
       <div className="author">
@@ -62,7 +63,7 @@ export default function Main(props) {
                   onClick={() => onOpenPopup(editProfileInfo)}
                 ></div>
               </div>
-              <p className="author__info-job">{about}</p>
+              <p className="author__info-job">{about}, email: {userData.email}</p>
               <div
                 className="author__add-button author__add-button_resolution_725"
                 onClick={() => onOpenPopup(newCardPopup)}
