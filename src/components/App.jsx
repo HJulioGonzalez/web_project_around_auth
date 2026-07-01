@@ -4,7 +4,7 @@ import {
   Route,
   Navigate,
   useNavigate,
-  useLocation
+  useLocation,
 } from "react-router-dom";
 import "../../src/index.css";
 import Header from "./Header/Header";
@@ -14,38 +14,38 @@ import Login from "./Login/Login.jsx";
 import Register from "./Register/Register.jsx";
 import ProtectedRoute from "./ProtectedRoute/ProtectedRoute.jsx";
 
-
 import { api } from "../utils/api.js";
 import * as api2 from "../utils/api2.js";
 import { CurrentUserContext } from "../contexts/CurrentUserContext.js";
 import * as auth from "../utils/auth.js";
-import {setToken, getToken} from "../utils/token.js";
+import { setToken, getToken } from "../utils/token.js";
 function App() {
   const [currentUser, setCurrentUser] = useState("");
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
   const [loadingState, setLoadingState] = useState(null);
-  const [userData, setUserData] = useState({email: "" });
+  const [userData, setUserData] = useState({ email: "" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [popUpSuccessful, setpopUpSuccessful] = useState(false);
   useEffect(() => {
-  const jwt = getToken();
-    
-  if (!jwt) {
-    return;
-  }
+    const jwt = getToken();
 
-  // TODO: maneja JWT
-  api2
-    .getUserInfo(jwt)
-    .then(({data}) => {
-      // si la respuesta es exitosa, inicia la sesión del usuario, guarda sus
-      // datos en el estado y lo dirige a /.
-      setIsLoggedIn(true);
-      setUserData({ email: data.email });
-      navigate("/");
-    })
-    .catch(console.error);
-}, []);
+    if (!jwt) {
+      return;
+    }
+
+    // TODO: maneja JWT
+    api2
+      .getUserInfo(jwt)
+      .then(({ data }) => {
+        // si la respuesta es exitosa, inicia la sesión del usuario, guarda sus
+        // datos en el estado y lo dirige a /.
+        setIsLoggedIn(true);
+        setUserData({ email: data.email });
+        navigate("/");
+      })
+      .catch(console.error);
+  }, []);
   const navigate = useNavigate();
   useEffect(() => {
     handleLoading(true);
@@ -153,16 +153,23 @@ function App() {
     auth
       .register(userEmail, userPassword)
       .then(() => {
-        navigate("/signin");
-      })
-      .catch((err)=>{
-        
-if (err.status === 400) {
-      console.log("Error "+err.status + ". One of the fields was filled in incorrectly.");
-    } else {
-      console.log(err.message || "Something went wrong");
-    }
+        setpopUpSuccessful(true);
 
+        setTimeout(() => {
+          setpopUpSuccessful(false);
+          navigate("/signin");
+        }, 5000);
+      })
+      .catch((err) => {
+        if (err.status === 400) {
+          console.log(
+            "Error " +
+              err.status +
+              ". One of the fields was filled in incorrectly.",
+          );
+        } else {
+          console.log(err.message || "Something went wrong");
+        }
       });
   };
   const handleLogin = ({ userEmail, userPassword }) => {
@@ -174,22 +181,28 @@ if (err.status === 400) {
       .authorize(userEmail, userPassword)
       .then((data) => {
         if (data.token) {
-          setUserData({email: userEmail, authToken: data.token}); 
+          setUserData({ email: userEmail, authToken: data.token });
           setToken(data.token);
-          setIsLoggedIn(true);    
-          navigate("/");  
+          setIsLoggedIn(true);
+          navigate("/");
         }
       })
-      .catch((err)=>{
-        
-if (err.status === 400) {
-      console.log("Error "+err.status + ". One or more fields have not been provided");
-    } else if (err.status === 401) {
-      console.log("Error "+err.status + ". No user was found with the specified email address or wrong email or password.");
-    } else {
-      console.log(err.message || "Something went wrong");
-    }
-
+      .catch((err) => {
+        if (err.status === 400) {
+          console.log(
+            "Error " +
+              err.status +
+              ". One or more fields have not been provided",
+          );
+        } else if (err.status === 401) {
+          console.log(
+            "Error " +
+              err.status +
+              ". No user was found with the specified email address or wrong email or password.",
+          );
+        } else {
+          console.log(err.message || "Something went wrong");
+        }
       });
   };
   return (
@@ -211,7 +224,13 @@ if (err.status === 400) {
             ></Route>
             <Route
               path="/signup"
-              element={<Register handleRegistration={handleRegistration} />}
+              element={
+                <Register
+                  handleRegistration={handleRegistration}
+                  popUpSuccessful={popUpSuccessful}
+                  setpopUpSuccessful={setpopUpSuccessful}
+                />
+              }
             ></Route>
             <Route
               path="/"

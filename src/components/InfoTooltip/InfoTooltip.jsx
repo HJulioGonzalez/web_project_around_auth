@@ -1,6 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 function InfoTooltip(props) {
   const { handleClosePopup } = props;
+  const [spinner, setSpinner] = useState(false);
+  function handleSpinner() {
+    setTimeout(() => {
+      setSpinner(true);
+    }, 2000);
+  }
+  function handleSpinnerClose() {
+    setSpinner(false);
+  }
   useEffect(() => {
     const escClosing = (event) => {
       event.key === "Escape" && handleClosePopup();
@@ -20,11 +29,12 @@ function InfoTooltip(props) {
           }}
         ></button>
         <div className="InfoTooltip__message-symbol"></div>
-        <p className="InfoTooltip__message-content">
+        <p className="InfoTooltip__message-content" onClick={handleSpinner}>
           !Correct! You are
           <br />
           succesfully registered.
         </p>
+        {spinner && <p onClick={handleSpinnerClose}>Loading...</p>}
       </div>
     </div>
   );

@@ -1,8 +1,7 @@
 import InfoTooltip from "../InfoTooltip/InfoTooltip";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-function Register({ handleRegistration }) {
-  const [popUpSuccessful, setpopUpSuccessful] = useState(null);
+function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
   const [data, setData] = useState({
     userEmail: "",
     userPassword: "",
@@ -20,8 +19,12 @@ function Register({ handleRegistration }) {
     handleRegistration(data);
   };
   function handleRegistryPopup() {
-
+    setpopUpSuccessful(true);
   }
+  function handleClosePopup() {
+    setpopUpSuccessful(false);
+  }
+  console.log(popUpSuccessful);
   return (
     <div className="register">
       <p className="register__title">Register</p>
@@ -47,14 +50,16 @@ function Register({ handleRegistration }) {
         </button>
       </form>
       <div className="register__signup">
-        <p className="register__signup-text" >
+        <p
+          className="register__signup-text" onClick={handleRegistryPopup}
+        >
           Already a member?{" "}
           <Link to="/signin" className="register__signup-link">
             Log in here
           </Link>
         </p>
       </div>
-      (popUpSuccessful && <InfoTooltip/>)
+      {popUpSuccessful && <InfoTooltip handleClosePopup={handleClosePopup} />}
     </div>
   );
 }
