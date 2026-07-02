@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, createContext } from "react";
 import {
   Routes,
   Route,
@@ -27,6 +27,10 @@ function App() {
   const [userData, setUserData] = useState({ email: "" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [popUpSuccessful, setpopUpSuccessful] = useState(false);
+  const [spinner, setSpinner] = useState(false);
+  const [messageState, setMessageState] = useState(true);
+  const [unsuccessfulMessage, setUnsuccessfulMessage] = useState("");
+  let userEmailField = document.getElementById("user-email");
   useEffect(() => {
     const jwt = getToken();
 
@@ -154,9 +158,12 @@ function App() {
       .register(userEmail, userPassword)
       .then(() => {
         setpopUpSuccessful(true);
-
+        setTimeout(() => {
+          setSpinner(true);
+        }, 2000);
         setTimeout(() => {
           setpopUpSuccessful(false);
+          setSpinner(false);
           navigate("/signin");
         }, 5000);
       })
@@ -165,18 +172,17 @@ function App() {
           console.log(
             "Error " +
               err.status +
-              ". One of the fields was filled in incorrectly.",
+              ". One of the fields was filled incorrectly.",
           );
+          setpopUpSuccessful(true);
+          setMessageState(false);
+          setUnsuccessfulMessage("One of the fields was filled incorrectly.");
         } else {
           console.log(err.message || "Something went wrong");
         }
       });
   };
   const handleLogin = ({ userEmail, userPassword }) => {
-    // si el nombre de usuario o la contraseña están vacíos, no se envía la solicitud.
-    if (!userEmail || !userPassword) {
-      return;
-    }
     auth
       .authorize(userEmail, userPassword)
       .then((data) => {
@@ -192,13 +198,21 @@ function App() {
           console.log(
             "Error " +
               err.status +
-              ". One or more fields have not been provided",
+              ". One or more fields have not been provided.",
           );
+          setpopUpSuccessful(true);
+          setMessageState(false);
+          setUnsuccessfulMessage("One or more fields have not been provided.");
         } else if (err.status === 401) {
           console.log(
             "Error " +
               err.status +
               ". No user was found with the specified email address or wrong email or password.",
+          );
+          setpopUpSuccessful(true);
+          setMessageState(false);
+          setUnsuccessfulMessage(
+            "No user was found with the specified email address or wrong email or password.",
           );
         } else {
           console.log(err.message || "Something went wrong");
@@ -213,6 +227,10 @@ function App() {
           handleUpdateUser,
           handleUpdateAvatar,
           handleNewCard,
+          spinner,
+          messageState,
+          setMessageState,
+          unsuccessfulMessage,
         }}
       >
         <div className="page">
@@ -220,7 +238,13 @@ function App() {
           <Routes>
             <Route
               path="/signin"
-              element={<Login handleLogin={handleLogin} />}
+              element={
+                <Login
+                  handleLogin={handleLogin}
+                  popUpSuccessful={popUpSuccessful}
+                  setpopUpSuccessful={setpopUpSuccessful}
+                />
+              }
             ></Route>
             <Route
               path="/signup"

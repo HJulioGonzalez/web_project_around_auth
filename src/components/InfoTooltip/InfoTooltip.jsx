@@ -1,15 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
+import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
 function InfoTooltip(props) {
+  const currentUser = useContext(CurrentUserContext);
+
+  const successfulMessage = "!Correct! You are\nsuccesfully registered.!";
+
   const { handleClosePopup } = props;
-  const [spinner, setSpinner] = useState(false);
-  function handleSpinner() {
-    setTimeout(() => {
-      setSpinner(true);
-    }, 2000);
-  }
-  function handleSpinnerClose() {
-    setSpinner(false);
-  }
   useEffect(() => {
     const escClosing = (event) => {
       event.key === "Escape" && handleClosePopup();
@@ -23,18 +19,21 @@ function InfoTooltip(props) {
     <div className="InfoTooltip">
       <div className="InfoTooltip__message">
         <button
-          className="InfoTooltip__closebuttton"
+          className="InfoTooltip__closebutton"
           onClick={() => {
             handleClosePopup();
           }}
         ></button>
-        <div className="InfoTooltip__message-symbol"></div>
-        <p className="InfoTooltip__message-content" onClick={handleSpinner}>
-          !Correct! You are
-          <br />
-          succesfully registered.
+        <div
+          className={`InfoTooltip__${currentUser.messageState ? `` : `error-`}message-symbol`}
+        ></div>
+        <p className="InfoTooltip__message-content">
+          {currentUser.messageState && successfulMessage}
+          {!currentUser.messageState && currentUser.unsuccessfulMessage}
         </p>
-        {spinner && <p onClick={handleSpinnerClose}>Loading...</p>}
+        {currentUser.spinner && (
+          <p className="InfoTooltip__message-loading"></p>
+        )}
       </div>
     </div>
   );

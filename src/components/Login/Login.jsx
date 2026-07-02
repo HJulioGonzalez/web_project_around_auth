@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import Popup from "../Main/components/Popup/Popup";
 import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
-function Login({ handleLogin }) {
+function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   const [popup, setPopup] = useState(null);
   function handleClosePopup() {
     setPopup(null);
@@ -29,8 +29,11 @@ function Login({ handleLogin }) {
     e.preventDefault();
     handleLogin(data);
   };
-  function testingButton() {
-    console.log("button working");
+  function handleClosePopup() {
+    setpopUpSuccessful(false);
+  }
+  function button() {
+    console.log("button clicked");
   }
   return (
     <div className="login">
@@ -42,10 +45,14 @@ function Login({ handleLogin }) {
       >
         Sign In
       </p>
-      <form action="" className="login__form" onSubmit={handleSubmit}>
+      <form
+        action=""
+        className="login__form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <input
           type="email"
-          required
           name="userEmail"
           className="login__form-input"
           placeholder="Email"
@@ -53,7 +60,6 @@ function Login({ handleLogin }) {
         />
         <input
           type="password"
-          required
           name="userPassword"
           className="login__form-input"
           placeholder="Password"
@@ -71,7 +77,7 @@ function Login({ handleLogin }) {
           </Link>
         </p>
       </div>
-      {popup && <InfoTooltip handleClosePopup={handleClosePopup} />}
+      {popUpSuccessful && <InfoTooltip handleClosePopup={handleClosePopup} />}
     </div>
   );
 }

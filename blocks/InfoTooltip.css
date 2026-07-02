@@ -22,11 +22,12 @@
   border-radius: 10px;
   display: flex;
   flex-direction: column;
+  justify-content: space-around;
   box-sizing: border-box;
   align-items: center;
   position: relative;
   background-color: #ffffff;
-  padding: 60px 36px;
+  padding: 30px 36px;
   margin: 0;
 }
 
@@ -38,7 +39,16 @@
   background-position: center;
 }
 
+.InfoTooltip__error-message-symbol {
+  width: 120px;
+  height: 120px;
+  background: url(../images/wrongRegister.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
 .InfoTooltip__message-content {
+  white-space: pre-line;
   font-family: "Inter Black";
   line-height: 1.21;
   font-weight: 900;
@@ -46,7 +56,18 @@
   margin: 32px 0 0 0;
 }
 
-.InfoTooltip__closebuttton {
+.InfoTooltip__message-loading {
+  background: url(../images/6-dots-rotate.svg);
+  color: black;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 45px 45px;
+  width: 45px;
+  height: 45px;
+  margin: 0;
+}
+
+.InfoTooltip__closebutton {
   border: none;
   position: absolute;
   top: -47px;

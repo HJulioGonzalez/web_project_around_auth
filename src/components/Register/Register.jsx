@@ -24,13 +24,18 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
   function handleClosePopup() {
     setpopUpSuccessful(false);
   }
-  console.log(popUpSuccessful);
   return (
     <div className="register">
       <p className="register__title">Register</p>
-      <form action="" className="register__form" onSubmit={handleSubmit}>
+      <form
+        action=""
+        className="register__form"
+        onSubmit={handleSubmit}
+        noValidate
+      >
         <input
           type="email"
+          id="user-email"
           required
           name="userEmail"
           className="register__form-input"
@@ -50,10 +55,8 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
         </button>
       </form>
       <div className="register__signup">
-        <p
-          className="register__signup-text" onClick={handleRegistryPopup}
-        >
-          Already a member?{" "}
+        <p className="register__signup-text">
+          Already a member?
           <Link to="/signin" className="register__signup-link">
             Log in here
           </Link>
