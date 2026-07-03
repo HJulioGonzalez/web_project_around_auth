@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import Popup from "./components/Popup/Popup";
 import NewCard from "../NewCard/NewCard";
 import EditProfile from "../EditProfile/EditProfile";
@@ -7,16 +7,16 @@ import Card from "../Card/Card";
 import InfoLoading from "../infoLoading/infoLoading";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
 
-
 export default function Main(props) {
   const {
     onClosePopup,
     onOpenPopup,
     popup,
     cards,
-    onLikeCard,
+    handleCardLike,
     onDeleteCard,
-    loadingState, userData
+    loadingState,
+    userData,
   } = props;
   const [editPicIconState, setEditPicIcon] = useState(null);
   const newCardPopup = { title: "New Place", children: <NewCard /> };
@@ -28,7 +28,7 @@ export default function Main(props) {
 
   const { currentUser } = React.useContext(CurrentUserContext);
   const { name, about, avatar } = currentUser;
-
+  const currentUserInfo = useContext(CurrentUserContext);
   function handleEditIcon() {
     setEditPicIcon(true);
   }
@@ -36,6 +36,7 @@ export default function Main(props) {
   function handleEditIconClose() {
     setEditPicIcon(null);
   }
+  console.log("MAIN mounted");
   return (
     <main className="content">
       <div className="author">
@@ -57,13 +58,25 @@ export default function Main(props) {
             )}
             <div className="author__info">
               <div className="author__info-title">
-                <p className="author__info-name">{name}</p>
+                <p
+                  className="author__info-name"
+                  onClick={() => {
+                    localStorage.clear();
+                    window.location.reload();
+                  }}
+                >
+                  {name}
+                </p>
                 <div
                   className="author__editbutton"
-                  onClick={() => onOpenPopup(editProfileInfo)}
+                  onClick={() => {
+                    onOpenPopup(editProfileInfo);
+                  }}
                 ></div>
               </div>
-              <p className="author__info-job">{about}, email: {userData.email}</p>
+              <p className="author__info-job">
+                {about}, email: {userData.email}
+              </p>
               <div
                 className="author__add-button author__add-button_resolution_725"
                 onClick={() => onOpenPopup(newCardPopup)}
@@ -78,16 +91,7 @@ export default function Main(props) {
       </div>
       <ul className="venues">
         {cards.map((card) => (
-          <Card
-            key={card._id}
-            card={card}
-            onCardLike={() => {
-              onLikeCard(card);
-            }}
-            onCardDelete={() => {
-              onDeleteCard(card);
-            }}
-          />
+          <Card key={card._id} card={card} />
         ))}
       </ul>
       {popup && (

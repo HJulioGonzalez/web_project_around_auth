@@ -28,6 +28,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     handleLogin(data);
+    setpopUpSuccessful(true);
   };
   function handleClosePopup() {
     setpopUpSuccessful(false);
@@ -37,14 +38,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   }
   return (
     <div className="login">
-      <p
-        className="login__title"
-        // onClick={() => {
-        //   setPopup(true);
-        // }}
-      >
-        Sign In
-      </p>
+      <p className="login__title">Sign In</p>
       <form
         action=""
         className="login__form"

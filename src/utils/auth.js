@@ -36,8 +36,7 @@ export const authorize = (email, password) => {
     body: JSON.stringify({ email, password }),
   })
     .then((res) => {
-      
-if (!res.ok) {
+      if (!res.ok) {
         return res.json().then((errData) => {
           return Promise.reject({
             status: res.status,
@@ -46,10 +45,8 @@ if (!res.ok) {
         });
       }
       return res.json();
-
     })
     .then((data) => {
-      console.log("User verified, Log in succesful", data);
       return data;
-    })
+    });
 };

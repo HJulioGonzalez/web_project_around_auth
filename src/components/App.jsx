@@ -190,7 +190,9 @@ function App() {
           setUserData({ email: userEmail, authToken: data.token });
           setToken(data.token);
           setIsLoggedIn(true);
-          navigate("/");
+          setTimeout(() => {
+            navigate("/");
+          }, 3000);
         }
       })
       .catch((err) => {
@@ -227,10 +229,14 @@ function App() {
           handleUpdateUser,
           handleUpdateAvatar,
           handleNewCard,
+          handleCardLike,
+          handleCardDelete,
           spinner,
           messageState,
           setMessageState,
           unsuccessfulMessage,
+          handleOpenPopup,
+          popup,
         }}
       >
         <div className="page">
@@ -260,7 +266,13 @@ function App() {
               path="/"
               element={
                 <ProtectedRoute isLoggedIn={isLoggedIn}>
-                  <Main cards={cards} userData={userData} />
+                  <Main
+                    cards={cards}
+                    userData={userData}
+                    onOpenPopup={handleOpenPopup}
+                    popup={popup}
+                    onClosePopup={handleClosePopup}
+                  />
                 </ProtectedRoute>
               }
             ></Route>
