@@ -18,6 +18,14 @@
   margin: 0;
 }
 
+.header__log-out {
+  border: none;
+  border-radius: 2px;
+  background-color: red;
+  color: yellow;
+  margin-left: auto;
+}
+
 @media screen and (min-width: 320px) and (max-width: 725px) {
   .header {
     padding: 35px 0 34px;

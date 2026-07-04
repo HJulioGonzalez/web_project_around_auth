@@ -15,4 +15,6 @@
 @import url(../blocks/form.css);
 @import url(../blocks/popup.css);
 @import url(../blocks/loading-state.css);
-
+@import url(../blocks/login.css);
+@import url(../blocks/register.css);
+@import url(../blocks/InfoTooltip.css);

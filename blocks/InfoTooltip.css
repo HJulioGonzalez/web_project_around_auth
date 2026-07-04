@@ -1,0 +1,81 @@
+.InfoTooltip {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow-y: scroll;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 1000;
+}
+
+.InfoTooltip__message {
+  width: 430px;
+  height: 330px;
+  color: #000;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  box-sizing: border-box;
+  align-items: center;
+  position: relative;
+  background-color: #ffffff;
+  padding: 30px 36px;
+  margin: 0;
+}
+
+.InfoTooltip__message-symbol {
+  width: 120px;
+  height: 120px;
+  background: url(../images/tick.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.InfoTooltip__error-message-symbol {
+  width: 120px;
+  height: 120px;
+  background: url(../images/wrongRegister.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.InfoTooltip__message-content {
+  white-space: pre-line;
+  font-family: "Inter Black";
+  line-height: 1.21;
+  font-weight: 900;
+  font-size: 24px;
+  margin: 32px 0 0 0;
+}
+
+.InfoTooltip__message-loading {
+  background: url(../images/6-dots-rotate.svg);
+  color: #ffffff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 45px 45px;
+  width: 45px;
+  height: 45px;
+  margin: 0;
+}
+
+.InfoTooltip__closebutton {
+  border: none;
+  position: absolute;
+  top: -47px;
+  right: -45.56px;
+  width: 57.56px;
+  height: 57.56px;
+  display: flex;
+  background: url(../images/close_button_WHITE.svg);
+  background-repeat: no-repeat;
+  background-position: center;
+}
