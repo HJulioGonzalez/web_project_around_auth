@@ -1,11 +1,12 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect, use } from "react";
 import Popup from "./components/Popup/Popup";
 import NewCard from "../NewCard/NewCard";
 import EditProfile from "../EditProfile/EditProfile";
 import EditAvatar from "../Avatar/EditAvatar";
 import Card from "../Card/Card";
-import InfoLoading from "../infoLoading/infoLoading";
+import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
+import { api } from "../../utils/api.js";
 
 export default function Main(props) {
   const {
@@ -14,10 +15,35 @@ export default function Main(props) {
     popup,
     cards,
     handleCardLike,
-    onDeleteCard,
+    popUpSuccessful,
+    setpopUpSuccessful,
     loadingState,
     userData,
   } = props;
+
+  function handleClosePopup() {
+    setpopUpSuccessful(false);
+  }
+
+  const currentUserInfo = useContext(CurrentUserContext);
+  useEffect(() => {
+    async function fetchUserData() {
+      try {
+        const userDataInfo = await api.getUserInfo();
+        const cardsDataInfo = await api.getCardInfo();
+        setTimeout(() => {
+          setpopUpSuccessful(true);
+          currentUserInfo.setLogoutState(true);
+        }, 4000);
+        currentUserInfo.setCurrentUser(userDataInfo);
+        currentUserInfo.setCards(cardsDataInfo);
+      } catch (err) {
+        console.log(`Error: ${err} - ${err.status}`);
+        return [];
+      }
+    }
+    fetchUserData();
+  }, []);
   const [editPicIconState, setEditPicIcon] = useState(null);
   const newCardPopup = { title: "New Place", children: <NewCard /> };
   const editProfileInfo = { title: "Edit Profile", children: <EditProfile /> };
@@ -28,7 +54,7 @@ export default function Main(props) {
 
   const { currentUser } = React.useContext(CurrentUserContext);
   const { name, about, avatar } = currentUser;
-  const currentUserInfo = useContext(CurrentUserContext);
+
   function handleEditIcon() {
     setEditPicIcon(true);
   }
@@ -36,69 +62,64 @@ export default function Main(props) {
   function handleEditIconClose() {
     setEditPicIcon(null);
   }
-  console.log("MAIN mounted");
   return (
-    <main className="content">
-      <div className="author">
-        {loadingState && <InfoLoading />}
-        {!loadingState && (
-          <>
-            <img
-              src={avatar}
-              alt="AuthorPicture"
-              className="author__picture"
-              onMouseEnter={handleEditIcon}
-            />
-            {editPicIconState && (
-              <div
-                className="author__picture-edit-icon"
-                onMouseLeave={handleEditIconClose}
-                onClick={() => onOpenPopup(editProfileImg)}
-              ></div>
-            )}
-            <div className="author__info">
-              <div className="author__info-title">
-                <p
-                  className="author__info-name"
-                  onClick={() => {
-                    localStorage.clear();
-                    window.location.reload();
-                  }}
-                >
-                  {name}
-                </p>
+    <>
+      {popUpSuccessful && (
+        <main className="content">
+          <div className="author">
+            {
+              <>
+                <img
+                  src={avatar}
+                  alt="AuthorPicture"
+                  className="author__picture"
+                  onMouseEnter={handleEditIcon}
+                />
+                {editPicIconState && (
+                  <div
+                    className="author__picture-edit-icon"
+                    onMouseLeave={handleEditIconClose}
+                    onClick={() => onOpenPopup(editProfileImg)}
+                  ></div>
+                )}
+                <div className="author__info">
+                  <div className="author__info-title">
+                    <p className="author__info-name">{name}</p>
+                    <div
+                      className="author__editbutton"
+                      onClick={() => {
+                        onOpenPopup(editProfileInfo);
+                      }}
+                    ></div>
+                  </div>
+                  <p className="author__info-job">
+                    {about}, email: {userData.email}
+                  </p>
+                  <div
+                    className="author__add-button author__add-button_resolution_725"
+                    onClick={() => onOpenPopup(newCardPopup)}
+                  ></div>
+                </div>
                 <div
-                  className="author__editbutton"
-                  onClick={() => {
-                    onOpenPopup(editProfileInfo);
-                  }}
+                  className="author__add-button author__add-button_resolution_1180"
+                  onClick={() => onOpenPopup(newCardPopup)}
                 ></div>
-              </div>
-              <p className="author__info-job">
-                {about}, email: {userData.email}
-              </p>
-              <div
-                className="author__add-button author__add-button_resolution_725"
-                onClick={() => onOpenPopup(newCardPopup)}
-              ></div>
-            </div>
-            <div
-              className="author__add-button author__add-button_resolution_1180"
-              onClick={() => onOpenPopup(newCardPopup)}
-            ></div>
-          </>
-        )}
-      </div>
-      <ul className="venues">
-        {cards.map((card) => (
-          <Card key={card._id} card={card} />
-        ))}
-      </ul>
-      {popup && (
-        <Popup onClose={onClosePopup} title={popup.title}>
-          {popup.children}
-        </Popup>
+              </>
+            }
+          </div>
+          <ul className="venues">
+            {cards.map((card) => (
+              <Card key={card._id} card={card} />
+            ))}
+          </ul>
+          {popup && (
+            <Popup onClose={onClosePopup} title={popup.title}>
+              {popup.children}
+            </Popup>
+          )}
+        </main>
       )}
-    </main>
+      {!popUpSuccessful && <div className="content__loading"></div>}
+    </>
   );
 }

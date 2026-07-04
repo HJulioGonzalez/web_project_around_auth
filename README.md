@@ -8,17 +8,14 @@
 
 # React + Vite
 
-- Sprint 14: el proyecto de Sprint 13 ha sido adaptado correctamente hacia el Sprint 14 de la siguiente forma:
-- - mediante la utilizacion de React + Vite
-  - API calls
-  - Utilizacion de los hooks useState, useEffect
-  - Uso de contexto
-  - Guardar datos en API
-  - Utilizacion de ref
-  - Levantamiento de estado
-  - Añadiendo nuevas tarjetas
-  - Validacion de formularios con sus respectivos indicadores
-  - Ventana de confirmacion para borrar tarjetas,
+- Sprint 18:
+- utilizacion de React + Vite
+  - archivo auth.js para manejar registro de usuarios nuevos e inicio de sesion usuario ya registrados
+  - nuevos componentes creados: Login (para usuarios existentes), Register (para nuevos usuarios), ProtectedRoute para proteger la ruta "/" e InfoToolTio para mostrar mensajes de exito o de algun problema con credenciales
+  - Funcion de registro y autorizacion implementada
+  - Endpoint para /signup y /signin utilizados adecuadamente, token implementado
+  - Implementacion de usuario autenticado exitosamente, codigos de error manejados adecuadamente (400 y 401)
+  - Utilizacion de almacenamiento local y manipulacion de tokens
 
 Pagina web desarrollada con HTML, CSS, JavaScript y React con diseño responsivo
 

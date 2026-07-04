@@ -20,9 +20,7 @@ function InfoTooltip(props) {
       <div className="InfoTooltip__message">
         <button
           className="InfoTooltip__closebutton"
-          onClick={() => {
-            handleClosePopup();
-          }}
+          onClick={handleClosePopup}
         ></button>
         <div
           className={`InfoTooltip__${currentUser.messageState ? `` : `error-`}message-symbol`}

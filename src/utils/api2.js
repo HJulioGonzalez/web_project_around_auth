@@ -8,11 +8,11 @@ export const getUserInfo = (token) => {
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      // Especifica un encabezado de autorización con un valor formateado 
+      // Especifica un encabezado de autorización con un valor formateado
       // adecuadamente.
       Authorization: `Bearer ${token}`,
     },
   }).then((res) => {
     return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
   });
-}
+};

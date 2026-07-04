@@ -28,7 +28,6 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     handleLogin(data);
-    setpopUpSuccessful(true);
   };
   function handleClosePopup() {
     setpopUpSuccessful(false);
