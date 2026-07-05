@@ -6,7 +6,11 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
     userEmail: "",
     userPassword: "",
   });
+  const [formValidation, setFormValidation] = useState(false);
   const handleChange = (e) => {
+    console.log(e);
+    // console.log(e.target.validationMessage);
+    setFormValidation(registerForm.checkValidity());
     const { name, value } = e.target;
     setData((prevData) => ({
       ...prevData,
@@ -16,7 +20,7 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    handleRegistration(data);
+    // handleRegistration(data);
   };
   function handleRegistryPopup() {
     setpopUpSuccessful(true);
@@ -29,9 +33,9 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
       <p className="register__title">Register</p>
       <form
         action=""
+        id="registerForm"
         className="register__form"
         onSubmit={handleSubmit}
-        noValidate
       >
         <input
           type="email"
@@ -49,8 +53,10 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
           className="register__form-input"
           placeholder="Password"
           onChange={handleChange}
+          minLength={8}
         />
-        <button type="submit" className="register__button">
+        <span className="register__form-error"></span>
+        <button type="submit" className="register__button" disabled={!formValidation}>
           SIGN UP
         </button>
       </form>

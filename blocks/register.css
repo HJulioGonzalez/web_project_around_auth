@@ -28,6 +28,10 @@
   border-bottom: 1px solid #cccccc;
 }
 
+.register__form-error{
+  color: red;
+}
+
 .register__button {
   height: 50px;
   background-color: #ffffff;
