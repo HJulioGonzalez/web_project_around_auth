@@ -24,10 +24,14 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
   const handleError = (e) => {
     if (e.target.id === "user-email" && e.target.checkValidity()){
       setEmailErrorMessage("-✅ Valid email")
+    } else {
+      setEmailErrorMessage(`-❌ Insert valid email`)
     }
     if (e.target.id === "user-password" && e.target.checkValidity()){
       setPasswordErrorMessage("-✅ Valid password")
-    } 
+    } else {
+      setPasswordErrorMessage(`-❌ Insert password (min 8 characters)`)
+    }
   }
 
   const handleSubmit = (e) => {
