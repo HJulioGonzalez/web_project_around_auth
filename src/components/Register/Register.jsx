@@ -7,9 +7,12 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
     userPassword: "",
   });
   const [formValidation, setFormValidation] = useState(false);
+  const [emailErrorMessage, setEmailErrorMessage] = useState(`-❌ Insert valid email`);
+  const [passwordErrorMessage, setPasswordErrorMessage] = useState(`-❌ Insert password (min 8 characters)`);
   const handleChange = (e) => {
-    console.log(e);
+    // console.log(e.target.id);
     // console.log(e.target.validationMessage);
+    handleError(e);
     setFormValidation(registerForm.checkValidity());
     const { name, value } = e.target;
     setData((prevData) => ({
@@ -17,6 +20,15 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
       [name]: value,
     }));
   };
+
+  const handleError = (e) => {
+    if (e.target.id === "user-email" && e.target.checkValidity()){
+      setEmailErrorMessage("-✅ Valid email")
+    }
+    if (e.target.id === "user-password" && e.target.checkValidity()){
+      setPasswordErrorMessage("-✅ Valid password")
+    } 
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -46,8 +58,10 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
           placeholder="Email"
           onChange={handleChange}
         />
+        
         <input
           type="password"
+          id="user-password"
           required
           name="userPassword"
           className="register__form-input"
@@ -55,7 +69,8 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
           onChange={handleChange}
           minLength={8}
         />
-        <span className="register__form-error"></span>
+        <span className="register__form-error">{emailErrorMessage}</span>
+        <span className="register__form-error">{passwordErrorMessage}</span>
         <button type="submit" className="register__button" disabled={!formValidation}>
           SIGN UP
         </button>
