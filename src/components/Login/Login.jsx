@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import Popup from "../Main/components/Popup/Popup";
 import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
+import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
 function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
+  const currentUserInfo = useContext(CurrentUserContext);
+  currentUserInfo.setErrorClass(".login__form-error");
   const [popup, setPopup] = useState(null);
   function handleClosePopup() {
     setPopup(null);
@@ -19,6 +22,8 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
     userPassword: "",
   });
   const handleChange = (e) => {
+    currentUserInfo.handleError(e);
+    currentUserInfo.setFormValidation(loginForm.checkValidity());
     const { name, value } = e.target;
     setData((prevData) => ({
       ...prevData,
@@ -27,7 +32,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   };
   const handleSubmit = (e) => {
     e.preventDefault();
-    handleLogin(data);
+    // handleLogin(data);
   };
   function handleClosePopup() {
     setpopUpSuccessful(false);
@@ -40,6 +45,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
       <p className="login__title">Sign In</p>
       <form
         action=""
+         id="loginForm"
         className="login__form"
         onSubmit={handleSubmit}
         noValidate
@@ -58,7 +64,9 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
           placeholder="Password"
           onChange={handleChange}
         />
-        <button className="login__button" type="submit">
+        <span className="login__form-error">{currentUserInfo.emailErrorMessage}</span>
+        <span className="login__form-error">{currentUserInfo.passwordErrorMessage}</span>
+        <button className="login__button" type="submit" disabled={!currentUserInfo.formValidation}>
           LOG IN
         </button>
       </form>

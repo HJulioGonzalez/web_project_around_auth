@@ -1,38 +1,24 @@
 import InfoTooltip from "../InfoTooltip/InfoTooltip";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { CurrentUserContext } from "../../contexts/CurrentUserContext";
 function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
+  const currentUserInfo = useContext(CurrentUserContext);
+  currentUserInfo.setErrorClass(".register__form-error");
   const [data, setData] = useState({
     userEmail: "",
     userPassword: "",
   });
-  const [formValidation, setFormValidation] = useState(false);
-  const [emailErrorMessage, setEmailErrorMessage] = useState(`-❌ Insert valid email`);
-  const [passwordErrorMessage, setPasswordErrorMessage] = useState(`-❌ Insert password (min 8 characters)`);
+
   const handleChange = (e) => {
-    // console.log(e.target.id);
-    // console.log(e.target.validationMessage);
-    handleError(e);
-    setFormValidation(registerForm.checkValidity());
+    currentUserInfo.handleError(e);
+    currentUserInfo.setFormValidation(registerForm.checkValidity());
     const { name, value } = e.target;
     setData((prevData) => ({
       ...prevData,
       [name]: value,
     }));
   };
-
-  const handleError = (e) => {
-    if (e.target.id === "user-email" && e.target.checkValidity()){
-      setEmailErrorMessage("-✅ Valid email")
-    } else {
-      setEmailErrorMessage(`-❌ Insert valid email`)
-    }
-    if (e.target.id === "user-password" && e.target.checkValidity()){
-      setPasswordErrorMessage("-✅ Valid password")
-    } else {
-      setPasswordErrorMessage(`-❌ Insert password (min 8 characters)`)
-    }
-  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -73,9 +59,9 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
           onChange={handleChange}
           minLength={8}
         />
-        <span className="register__form-error">{emailErrorMessage}</span>
-        <span className="register__form-error">{passwordErrorMessage}</span>
-        <button type="submit" className="register__button" disabled={!formValidation}>
+        <span className="register__form-error">{currentUserInfo.emailErrorMessage}</span>
+        <span className="register__form-error">{currentUserInfo.passwordErrorMessage}</span>
+        <button type="submit" className="register__button" disabled={!currentUserInfo.formValidation}>
           SIGN UP
         </button>
       </form>
