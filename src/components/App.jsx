@@ -152,11 +152,11 @@ function App() {
           console.log(
             "Error " +
               err.status +
-              ". One of the fields was filled incorrectly or user already registered", err
+              ". One of the fields was filled incorrectly or user already registered"
           );
           setpopUpSuccessful(true);
           setMessageState(false);
-          setUnsuccessfulMessage("One of the fields was filled incorrectly or or user already registered.");
+          setUnsuccessfulMessage("One of the fields was filled incorrectly or user already registered.");
         } else {
           console.log(err.message || "Something went wrong");
         }
