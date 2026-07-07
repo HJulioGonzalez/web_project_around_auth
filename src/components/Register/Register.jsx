@@ -1,18 +1,17 @@
 import InfoTooltip from "../InfoTooltip/InfoTooltip";
 import { Link } from "react-router-dom";
 import { useState, useContext } from "react";
-import { CurrentUserContext } from "../../contexts/CurrentUserContext";
+import {formValidator} from "../../utils/formValidation.js";
 function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
-  const currentUserInfo = useContext(CurrentUserContext);
-  currentUserInfo.setErrorClass(".register__form-error");
+  const {formValidation, setFormValidation, emailErrorMessage, passwordErrorMessage, handleError, emailValidationState, passwordValidationState} = formValidator();
   const [data, setData] = useState({
     userEmail: "",
     userPassword: "",
   });
 
   const handleChange = (e) => {
-    currentUserInfo.handleError(e);
-    currentUserInfo.setFormValidation(registerForm.checkValidity());
+    handleError(e);
+    setFormValidation(e.target.form.checkValidity());
     const { name, value } = e.target;
     setData((prevData) => ({
       ...prevData,
@@ -22,7 +21,7 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // handleRegistration(data);
+    handleRegistration(data);
   };
   function handleRegistryPopup() {
     setpopUpSuccessful(true);
@@ -41,7 +40,7 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
       >
         <input
           type="email"
-          id="user-email"
+         
           required
           name="userEmail"
           className="register__form-input"
@@ -51,7 +50,7 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
         
         <input
           type="password"
-          id="user-password"
+        
           required
           name="userPassword"
           className="register__form-input"
@@ -59,9 +58,9 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
           onChange={handleChange}
           minLength={8}
         />
-        <span className="register__form-error">{currentUserInfo.emailErrorMessage}</span>
-        <span className="register__form-error">{currentUserInfo.passwordErrorMessage}</span>
-        <button type="submit" className="register__button" disabled={!currentUserInfo.formValidation}>
+        <span className={emailValidationState?"register__form-error--resolved":"register__form-error"}>{emailErrorMessage}</span>
+        <span className={passwordValidationState?"register__form-error--resolved":"register__form-error"}>{passwordErrorMessage}</span>
+        <button type="submit" className="register__button" disabled={!formValidation}>
           SIGN UP
         </button>
       </form>

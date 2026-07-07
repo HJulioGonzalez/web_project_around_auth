@@ -35,6 +35,12 @@
   white-space: pre-line;
 }
 
+.register__form-error--resolved{
+  color: green;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
 .register__button {
   font-weight: 900;
   height: 50px;

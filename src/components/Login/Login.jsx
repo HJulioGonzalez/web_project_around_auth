@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { useState, useContext } from "react";
 import Popup from "../Main/components/Popup/Popup";
 import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
-import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
+import {formValidator} from "../../utils/formValidation.js";
 function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
-  const currentUserInfo = useContext(CurrentUserContext);
-  currentUserInfo.setErrorClass(".login__form-error");
+  const {formValidation, setFormValidation, emailErrorMessage, passwordErrorMessage, handleError, emailValidationState, passwordValidationState} = formValidator();
+
   const [popup, setPopup] = useState(null);
   function handleClosePopup() {
     setPopup(null);
@@ -22,8 +22,8 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
     userPassword: "",
   });
   const handleChange = (e) => {
-    currentUserInfo.handleError(e);
-    currentUserInfo.setFormValidation(loginForm.checkValidity());
+     handleError(e);
+    setFormValidation(e.target.form.checkValidity());
     const { name, value } = e.target;
     setData((prevData) => ({
       ...prevData,
@@ -32,7 +32,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   };
   const handleSubmit = (e) => {
     e.preventDefault();
-    // handleLogin(data);
+    handleLogin(data);
   };
   function handleClosePopup() {
     setpopUpSuccessful(false);
@@ -52,6 +52,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
       >
         <input
           type="email"
+          required
           name="userEmail"
           className="login__form-input"
           placeholder="Email"
@@ -59,14 +60,16 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
         />
         <input
           type="password"
+          required
           name="userPassword"
           className="login__form-input"
           placeholder="Password"
           onChange={handleChange}
+          minLength={8}
         />
-        <span className="login__form-error">{currentUserInfo.emailErrorMessage}</span>
-        <span className="login__form-error">{currentUserInfo.passwordErrorMessage}</span>
-        <button className="login__button" type="submit" disabled={!currentUserInfo.formValidation}>
+        <span className={emailValidationState?"login__form-error--resolved":"login__form-error"}>{emailErrorMessage}</span>
+        <span className={passwordValidationState?"login__form-error--resolved":"login__form-error"}>{passwordErrorMessage}</span>
+        <button className="login__button" type="submit" disabled={!formValidation}>
           LOG IN
         </button>
       </form>

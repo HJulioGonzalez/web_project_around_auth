@@ -32,7 +32,14 @@
   white-space: pre-line;
 }
 
+.login__form-error--resolved{
+  color: green;
+  font-size: 13px;
+  white-space: pre-line;
+}
+
 .login__button {
+  font-weight: 900;
   height: 50px;
   background-color: #ffffff;
   border: none;

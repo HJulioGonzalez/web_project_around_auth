@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-
 # Tripleten web_project_around_auth
-
-# Starting new project, authentication must be set up and configured properly
-
-# Tripleten web_project_around_react
 
 # React + Vite
 
@@ -21,5 +15,3 @@ Pagina web desarrollada con HTML, CSS, JavaScript y React con diseño responsivo
 
 Habib Julio
 2025
-
-> > > > > > > source/main

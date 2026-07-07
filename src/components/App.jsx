@@ -31,28 +31,6 @@ function App() {
   const [messageState, setMessageState] = useState(true);
   const [unsuccessfulMessage, setUnsuccessfulMessage] = useState("");
   const [logOutState, setLogoutState] = useState(false);
-  const [formValidation, setFormValidation] = useState(false);
-  const [emailErrorMessage, setEmailErrorMessage] = useState(`-❌ Insert valid email`);
-  const [passwordErrorMessage, setPasswordErrorMessage] = useState(`-❌ Insert password (min 8 characters)`);
-  const [errorClass, setErrorClass] = useState(false);
-  const errorMessagesItem = document.querySelectorAll(errorClass);
-    const handleError = (e) => {
-    if (e.target.id === "user-email" && e.target.checkValidity()){
-      setEmailErrorMessage("-✅ Valid email");
-      errorClass?errorMessagesItem[0].style.color = "green":"";
-    } 
-    else if (e.target.id === "user-email" && !e.target.checkValidity()) {
-      setEmailErrorMessage(`-❌ Invalid email, please check!`);
-      errorMessagesItem[0].style.color = "red";
-    }
-    if (e.target.id === "user-password" && e.target.checkValidity()){
-      setPasswordErrorMessage("-✅ Valid password");
-      errorMessagesItem[1].style.color = "green";
-    } else if (e.target.id === "user-password" && !e.target.checkValidity()) {
-      setPasswordErrorMessage(`-❌ Invalid password, must be (min 8 characters)`);
-      errorMessagesItem[1].style.color = "red";
-    }
-  }
   useEffect(() => {
     const jwt = getToken();
 
@@ -174,11 +152,11 @@ function App() {
           console.log(
             "Error " +
               err.status +
-              ". One of the fields was filled incorrectly.",
+              ". One of the fields was filled incorrectly or user already registered", err
           );
           setpopUpSuccessful(true);
           setMessageState(false);
-          setUnsuccessfulMessage("One of the fields was filled incorrectly.");
+          setUnsuccessfulMessage("One of the fields was filled incorrectly or or user already registered.");
         } else {
           console.log(err.message || "Something went wrong");
         }
@@ -241,8 +219,7 @@ function App() {
           isLoggedIn,
           setCurrentUser,
           setCards,
-          setLogoutState, formValidation,
-          setFormValidation, setEmailErrorMessage, setPasswordErrorMessage, handleError, errorMessagesItem, emailErrorMessage, passwordErrorMessage, setErrorClass
+          setLogoutState
         }}
       >
         <div className="page">
