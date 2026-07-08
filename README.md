@@ -10,8 +10,8 @@
   - Endpoint para /signup y /signin utilizados adecuadamente, token implementado
   - Implementacion de usuario autenticado exitosamente, codigos de error manejados adecuadamente (400 y 401)
   - Utilizacion de almacenamiento local y manipulacion de tokens
-
+- inspeccion y correccion respecto de variables declarads y no usada
 Pagina web desarrollada con HTML, CSS, JavaScript y React con diseño responsivo
 
 Habib Julio
-2025
+2026

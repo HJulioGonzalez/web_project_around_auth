@@ -1,10 +1,10 @@
-import React, { useState, useContext, useEffect, use } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import Popup from "./components/Popup/Popup";
 import NewCard from "../NewCard/NewCard";
 import EditProfile from "../EditProfile/EditProfile";
 import EditAvatar from "../Avatar/EditAvatar";
 import Card from "../Card/Card";
-import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
+// import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
 import { api } from "../../utils/api.js";
 
@@ -14,16 +14,14 @@ export default function Main(props) {
     onOpenPopup,
     popup,
     cards,
-    handleCardLike,
     popUpSuccessful,
     setpopUpSuccessful,
-    loadingState,
     userData,
   } = props;
 
-  function handleClosePopup() {
-    setpopUpSuccessful(false);
-  }
+  // function handleClosePopup() {
+  //   setpopUpSuccessful(false);
+  // }
 
   const currentUserInfo = useContext(CurrentUserContext);
   useEffect(() => {
@@ -43,6 +41,7 @@ export default function Main(props) {
       }
     }
     fetchUserData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [editPicIconState, setEditPicIcon] = useState(null);
   const newCardPopup = { title: "New Place", children: <NewCard /> };

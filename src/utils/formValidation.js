@@ -1,12 +1,11 @@
 import { useState } from "react";
-export function formValidator(){
+export function useFormValidator(){
     const [formValidation, setFormValidation] = useState(false);
     const [emailErrorMessage, setEmailErrorMessage] = useState(`-❌ Insert valid email`);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState(`-❌ Insert password (min 8 characters)`);
   const [emailValidationState, setEmailValidationState] = useState(false);
   const [passwordValidationState, setPasswordValidationState] = useState(false);
   const handleError = (e) => {
-    console.log(e.target.checkValidity())
     if (e.target.name === "userEmail" && e.target.checkValidity()){
       setEmailErrorMessage("-✅ Valid email");
       setEmailValidationState(e.target.checkValidity());

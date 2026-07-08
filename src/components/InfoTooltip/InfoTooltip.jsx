@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useContext } from "react";
 import { CurrentUserContext } from "../../contexts/CurrentUserContext.js";
 function InfoTooltip(props) {
   const currentUser = useContext(CurrentUserContext);
@@ -14,6 +14,7 @@ function InfoTooltip(props) {
     return () => {
       window.removeEventListener("keydown", escClosing);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div className="InfoTooltip">

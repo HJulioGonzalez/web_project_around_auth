@@ -1,4 +1,4 @@
-export default function Header({ logOutState, setLogoutState }) {
+export default function Header({ logOutState }) {
   return (
     <header className="header">
       <p className="header__text">Around the World</p>

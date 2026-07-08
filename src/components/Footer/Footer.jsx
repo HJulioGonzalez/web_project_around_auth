@@ -5,35 +5,35 @@ export default function Footer() {
         <a
           className="footer__icon footer__icon-linkedin"
           href="http://linkedin.com/"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
         >
           <img src="../images/linkedin.png" alt="linkedin" />
         </a>
         <a
           className="footer__icon footer__icon-instagram"
           href="http://instagram.com/"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
         >
           <img src="../images/instagram.png" alt="instagram" />
         </a>
         <a
           className="footer__icon footer__icon-whatsapp"
           href="https://web.whatsapp.com/"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
         >
           <img src="../images/whatsapp.png" alt="whatsapp" />
         </a>
         <a
           className="footer__icon footer__icon-twitter"
           href="https://twitter.com/"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
         >
           <img src="../images/x-twitter.png" alt="twitter" />
         </a>
         <a
           className="footer__icon footer__icon-facebook"
           href="https://facebook.com/"
-          target="_blank"
+          target="_blank" rel="noopener noreferrer"
         >
           <img src="../images/facebook.png" alt="facebook" />
         </a>

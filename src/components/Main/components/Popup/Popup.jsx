@@ -13,6 +13,7 @@ export default function Popup(props) {
     return () => {
       window.removeEventListener("keydown", escClosing);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div className="popup" onClick={outsideClosing}>

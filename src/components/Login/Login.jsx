@@ -1,22 +1,9 @@
 import { Link } from "react-router-dom";
-import { useState, useContext } from "react";
-import Popup from "../Main/components/Popup/Popup";
+import { useState } from "react";
 import InfoTooltip from "../InfoTooltip/InfoTooltip.jsx";
-import {formValidator} from "../../utils/formValidation.js";
+import {useFormValidator} from "../../utils/formValidation.js";
 function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
-  const {formValidation, setFormValidation, emailErrorMessage, passwordErrorMessage, handleError, emailValidationState, passwordValidationState} = formValidator();
-
-  const [popup, setPopup] = useState(null);
-  function handleClosePopup() {
-    setPopup(null);
-  }
-  function handleOpenPopup(popup) {
-    setPopup(popup);
-  }
-  const Tooltip = {
-    title: "",
-    children: <InfoTooltip />,
-  };
+  const {formValidation, setFormValidation, emailErrorMessage, passwordErrorMessage, handleError, emailValidationState, passwordValidationState} = useFormValidator();
   const [data, setData] = useState({
     userEmail: "",
     userPassword: "",
@@ -36,9 +23,6 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   };
   function handleClosePopup() {
     setpopUpSuccessful(false);
-  }
-  function button() {
-    console.log("button clicked");
   }
   return (
     <div className="login">

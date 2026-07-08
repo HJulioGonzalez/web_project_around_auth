@@ -1,10 +1,9 @@
-import { useEffect, useState, createContext } from "react";
+import { useEffect, useState } from "react";
 import {
   Routes,
   Route,
   Navigate,
-  useNavigate,
-  useLocation,
+  useNavigate
 } from "react-router-dom";
 import "../../src/index.css";
 import Header from "./Header/Header";
@@ -23,7 +22,6 @@ function App() {
   const [currentUser, setCurrentUser] = useState("");
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
-  const [loadingState, setLoadingState] = useState(null);
   const [userData, setUserData] = useState({ email: "" });
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [popUpSuccessful, setpopUpSuccessful] = useState(false);
@@ -31,6 +29,8 @@ function App() {
   const [messageState, setMessageState] = useState(true);
   const [unsuccessfulMessage, setUnsuccessfulMessage] = useState("");
   const [logOutState, setLogoutState] = useState(false);
+  const navigate = useNavigate();
+
   useEffect(() => {
     const jwt = getToken();
 
@@ -54,8 +54,9 @@ function App() {
     console.error(err);
   }
 });
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const navigate = useNavigate();
+  
   const handleUpdateUser = (data) => {
     api
       .setUserInfo(data)
@@ -97,12 +98,6 @@ function App() {
   }
   function handleClosePopup() {
     setPopup(null);
-  }
-  function handleLoading(loadingState) {
-    setLoadingState(loadingState);
-  }
-  function handleCloseLoading() {
-    setLoadingState(null);
   }
   async function handleCardLike(card) {
     await api
@@ -223,7 +218,7 @@ function App() {
         }}
       >
         <div className="page">
-          <Header logOutState={logOutState} setLogoutState={setLogoutState} />
+          <Header logOutState={logOutState}/>
           <Routes>
             <Route
               path="/signin"

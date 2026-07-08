@@ -18,9 +18,6 @@ export default function Card(props) {
   function handleClosePopup() {
     setPopup(null);
   }
-  function handleLikeClick() {
-    onCardLike();
-  }
 
   const DeleteConfirmationPopup = {
     title: "are you sure?",

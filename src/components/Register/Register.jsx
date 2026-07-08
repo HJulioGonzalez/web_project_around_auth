@@ -1,9 +1,9 @@
 import InfoTooltip from "../InfoTooltip/InfoTooltip";
 import { Link } from "react-router-dom";
-import { useState, useContext } from "react";
-import {formValidator} from "../../utils/formValidation.js";
+import { useState } from "react";
+import {useFormValidator} from "../../utils/formValidation.js";
 function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
-  const {formValidation, setFormValidation, emailErrorMessage, passwordErrorMessage, handleError, emailValidationState, passwordValidationState} = formValidator();
+  const {formValidation, setFormValidation, emailErrorMessage, passwordErrorMessage, handleError, emailValidationState, passwordValidationState} = useFormValidator();
   const [data, setData] = useState({
     userEmail: "",
     userPassword: "",
@@ -23,9 +23,6 @@ function Register({ handleRegistration, popUpSuccessful, setpopUpSuccessful }) {
     e.preventDefault();
     handleRegistration(data);
   };
-  function handleRegistryPopup() {
-    setpopUpSuccessful(true);
-  }
   function handleClosePopup() {
     setpopUpSuccessful(false);
   }
