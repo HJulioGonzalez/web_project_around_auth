@@ -1,3 +1,8 @@
+import twitterIcon from '../../../images/x-twitter.png';
+import linkedInIcon from '../../../images/linkedin.png';
+import instagramIcon from '../../../images/instagram.png';
+import whatsappIcon from '../../../images/whatsapp.png';
+import facebookIcon from '../../../images/facebook.png';
 export default function Footer() {
   return (
     <footer className="footer">
@@ -7,35 +12,35 @@ export default function Footer() {
           href="http://linkedin.com/"
           target="_blank" rel="noopener noreferrer"
         >
-          <img src="../images/linkedin.png" alt="linkedin" />
+          <img src={linkedInIcon} alt="linkedin" />
         </a>
         <a
           className="footer__icon footer__icon-instagram"
           href="http://instagram.com/"
           target="_blank" rel="noopener noreferrer"
         >
-          <img src="../images/instagram.png" alt="instagram" />
+          <img src={instagramIcon} alt="instagram" />
         </a>
         <a
           className="footer__icon footer__icon-whatsapp"
           href="https://web.whatsapp.com/"
           target="_blank" rel="noopener noreferrer"
         >
-          <img src="../images/whatsapp.png" alt="whatsapp" />
+          <img src={whatsappIcon} alt="whatsapp" />
         </a>
         <a
           className="footer__icon footer__icon-twitter"
           href="https://twitter.com/"
           target="_blank" rel="noopener noreferrer"
         >
-          <img src="../images/x-twitter.png" alt="twitter" />
+          <img src={twitterIcon} alt="twitter" />
         </a>
         <a
           className="footer__icon footer__icon-facebook"
           href="https://facebook.com/"
           target="_blank" rel="noopener noreferrer"
         >
-          <img src="../images/facebook.png" alt="facebook" />
+          <img src={facebookIcon} alt="facebook" />
         </a>
       </div>
       <p className="footer__links">
