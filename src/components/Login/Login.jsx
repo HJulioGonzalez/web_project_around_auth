@@ -26,7 +26,7 @@ function Login({ handleLogin, popUpSuccessful, setpopUpSuccessful }) {
   }
   return (
     <div className="login">
-      <p className="login__title">Sign In</p>
+      <p className="login__title">Sign In Form</p>
       <form
         action=""
          id="loginForm"
