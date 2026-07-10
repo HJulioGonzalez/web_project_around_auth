@@ -4,6 +4,7 @@ export default function EditProfile() {
   const {currentUser, handleUpdateUser } = useContext(CurrentUserContext);
   const [name, setName] = useState(currentUser.name);
   const [description, setDescription] = useState(currentUser.about);
+  const [formValidation, setFormValidation] = useState(false);
     const [nameValidationState, setNameValidationState] = useState(false);
     const [jobValidationState, setJobValidationState] = useState(false);
     const [nameValidationMessage, setNameValidationMessage] = useState("(*) mandatory field");
@@ -12,9 +13,11 @@ export default function EditProfile() {
     const jobRef = useRef();
     const disableButtonSubmitClass = !(nameValidationState && jobValidationState) ? "form__submit_inactive" : "form__submit_active"
     const handleNameChange = (e) => {
-    setName(e.target.value)
+      setFormValidation(e.target.form.checkValidity());
+    setName(e.target.value);
   };
   const handleDescriptionChange = (e)=>{
+    setFormValidation(e.target.form.checkValidity());
     setDescription(e.target.value)
   };
   const handleSubmit = (event) => {
@@ -32,7 +35,7 @@ export default function EditProfile() {
       }
     }
   return (
-    <form className="edit-info form" noValidate onSubmit={handleSubmit}>
+    <form className="edit-info form" onSubmit={handleSubmit} noValidate>
       <input
         type="text"
         className="edit-info__name form__input"
@@ -67,7 +70,7 @@ export default function EditProfile() {
       <span className={`job-input-error form__input-error ${jobValidationState?'form__input-valid':'form__input-error'}`}>
         {jobValidationState?"✅ Valid job text":jobValidationMessage}
       </span>
-      <button className={`edit-info__button edit-info__submit ${disableButtonSubmitClass}`}>
+      <button className={`edit-info__button edit-info__submit ${disableButtonSubmitClass}`} disabled={!formValidation}>
         Save
       </button>
     </form>

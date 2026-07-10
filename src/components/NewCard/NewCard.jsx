@@ -2,6 +2,7 @@ import { useState, useContext, useRef } from 'react';
 import {CurrentUserContext} from "../../contexts/CurrentUserContext.js";
 export default function NewCard() {
   const { handleNewCard } = useContext(CurrentUserContext);
+  const [formValidation, setFormValidation] = useState(false);
   const [townNameValidationState, setTownNameValidationState] = useState(false);
   const [townLinkValidationState, setTownLinkValidationState] = useState(false);
   const [townNameValidationMessage, setTownNameValidationMessage] = useState("(*) mandatory field");
@@ -27,8 +28,8 @@ export default function NewCard() {
       className="new-picture form"
       name="card-form"
       id="new-card-form"
-      noValidate
       onSubmit={handleSubmit}
+      noValidate
     >
       <input
         type="text"
@@ -40,7 +41,9 @@ export default function NewCard() {
         required
         autoComplete="on"
         ref={townNameRef}
-        onChange={()=>{handleValidationField(townNameRef.current)}}
+        onChange={(e)=>{handleValidationField(townNameRef.current);
+          setFormValidation(e.target.form.checkValidity());
+        }}
       />
       <span className={`town-name-input-error ${townNameValidationState?'form__input-valid':'form__input-error'}`}>
         {townNameValidationState?"✅ Valid name text":townNameValidationMessage}
@@ -53,12 +56,14 @@ export default function NewCard() {
         required
         autoComplete="on"
         ref={townLinkRef}
-        onChange={()=>{handleValidationField(townLinkRef.current)}}
+        onChange={(e)=>{handleValidationField(townLinkRef.current);
+          setFormValidation(e.target.form.checkValidity());
+        }}
       />
       <span className={`url-input-error ${townLinkValidationState?'form__input-valid':'form__input-error'}`}>
         {townLinkValidationState?"✅ Valid name text":townLinkValidationMessage}
       </span>
-      <button className={`new-picture__button ${disableButtonSubmitClass}`}>
+      <button className={`new-picture__button ${disableButtonSubmitClass}`} disabled={!formValidation}>
         Save
       </button>
     </form>
